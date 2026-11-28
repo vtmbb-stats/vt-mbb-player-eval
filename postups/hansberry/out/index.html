@@ -72,9 +72,10 @@
 .hx-sp { display: grid; grid-template-columns: minmax(7rem, auto) 1fr; gap: var(--cds-gap-xs) var(--cds-gap-md); align-items: center; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
 .hx-sp .g { font-weight: 600; font-size: var(--cds-font-size-body); grid-column: 1 / -1; margin-top: var(--cds-gap-sm); }
 .hx-sp .r { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
-.hx-sp .r .hx-bar { height: 1.1rem; min-width: 3px; flex: none; }
+.hx-sp .hx-lane { flex: none; width: min(50%, 18rem); }
+.hx-sp .r .hx-bar { height: 1.1rem; min-width: 3px; }
 .hx-sp .r span { min-width: 0; }
-@media (max-width: 34rem) { .hx-sp { grid-template-columns: 1fr; } .hx-sp .r { margin-bottom: var(--cds-gap-xs); } .hx-sp .r .hx-bar { max-width: 38% !important; } }
+@media (max-width: 34rem) { .hx-sp { grid-template-columns: 1fr; } .hx-sp .r { margin-bottom: var(--cds-gap-xs); } .hx-sp .hx-lane { width: 40%; } }
 .hx-more > summary { font-weight: var(--cds-font-weight-medium); }
 .hx-more-body { display: flex; flex-direction: column; gap: var(--cds-gap-lg); margin-top: var(--cds-gap-md); }
 .hx-mx { display: grid; grid-template-columns: minmax(7rem, auto) repeat(4, 1fr); gap: 2px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
@@ -459,7 +460,7 @@ dash.draw('season-rows', (tb) => {
 });
 
 // Horizontal bars: groups of { title, rows: [{ label, value (points per post-up), n, color }] }.
-const barRows = (el, groups, max, room = 60) => {
+const barRows = (el, groups, max) => {
   const grid = document.createElement('div');
   grid.className = 'hx-sp';
   groups.forEach(({ title, rows }) => {
@@ -467,12 +468,13 @@ const barRows = (el, groups, max, room = 60) => {
     rows.forEach((r) => {
       const name = document.createElement('span'); name.textContent = r.label;
       const cell = document.createElement('div'); cell.className = 'r';
-      const bar = document.createElement('div'); bar.className = 'hx-bar'; bar.style.width = (Math.max(r.value || 0, 0) / max * room) + '%'; bar.style.maxWidth = 'min(60%, 18rem)'; bar.style.background = r.color;
+      const lane = document.createElement('div'); lane.className = 'hx-lane';
+      const bar = document.createElement('div'); bar.className = 'hx-bar'; bar.style.width = (Math.max(r.value || 0, 0) / max * 100) + '%'; bar.style.background = r.color; lane.appendChild(bar);
       const lab = document.createElement('span');
       const b = document.createElement('b'); b.textContent = r.pts + (r.pts === 1 ? ' point' : ' points');
       const small = document.createElement('span'); small.className = 'hx-cnt'; small.textContent = ' · ' + hx.fmt(r.value, 'p10') + ' per 10';
       lab.append(b, ' on ' + r.n + (r.n === 1 ? ' post-up' : ' post-ups'), small);
-      cell.append(bar, lab);
+      cell.append(lane, lab);
       grid.append(name, cell);
     });
   });
@@ -503,7 +505,7 @@ dash.draw('spots', (el) => {
   const d = dash.data('post_by_view');
   if (d.status !== 'ok') return;
   const rows = d.data.filter((r) => r.view === hx.view() && r.spot !== 'All');
-  barRows(el, [{ rows: rows.map((r) => ({ label: r.spot, value: r.ppp, n: r.poss, pts: r.pts, color: dash.colors[0] })) }], Math.max(1.4, ...rows.map((r) => r.ppp)), 35);
+  barRows(el, [{ rows: rows.map((r) => ({ label: r.spot, value: r.ppp, n: r.poss, pts: r.pts, color: dash.colors[0] })) }], Math.max(1.4, ...rows.map((r) => r.ppp)));
 });
 
 // Plain-English summary for the view shown. Each line only appears when there's data for it.

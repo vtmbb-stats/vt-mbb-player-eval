@@ -64,6 +64,18 @@
 .hx-labside { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
 .hx-sum { margin: 0; display: flex; flex-direction: column; gap: 0.15rem; }
 .hx-sum-big { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title); font-weight: 400; font-variant-numeric: tabular-nums; }
+.hx-bl { gap: var(--cds-gap-md); }
+.hx-bl-list { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-body); line-height: 1.55; max-width: 75ch; }
+.hx-bl-list strong { font-weight: 600; }
+.hx-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); }
+.hx-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.hx-sp { display: grid; grid-template-columns: minmax(7rem, auto) 1fr; gap: var(--cds-gap-xs) var(--cds-gap-md); align-items: center; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.hx-sp .g { font-weight: 600; font-size: var(--cds-font-size-body); grid-column: 1 / -1; margin-top: var(--cds-gap-sm); }
+.hx-sp .r { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.hx-sp .r .hx-bar { height: 1.1rem; min-width: 3px; flex: none; }
+.hx-sp .r span { min-width: 0; }
+.hx-more > summary { font-weight: var(--cds-font-weight-medium); }
+.hx-more-body { display: flex; flex-direction: column; gap: var(--cds-gap-lg); margin-top: var(--cds-gap-md); }
 .hx-mx { display: grid; grid-template-columns: minmax(7rem, auto) repeat(4, 1fr); gap: 2px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
 .hx-mx .h { color: var(--color-fg-muted); padding: 0.3rem; }
 .hx-mx .rl { display: flex; align-items: center; gap: 0.4rem; color: var(--color-fg); }
@@ -75,177 +87,170 @@
 
 <div class="hx">
   <header class="hx-head" id="top">
-    <h1 class="hx-title">Amani Hansberry post-up report</h1>
+    <h1 class="hx-title">Amani Hansberry in the post</h1>
     <div class="hx-switch" role="group" aria-label="Which games">
       <button type="button" data-view="season" aria-pressed="true">This season</button>
       <button type="button" data-view="vt" aria-pressed="false">VT career</button>
     </div>
-    <p class="hx-sub" id="sub"><span data-show="season"><span data-draw="cell" data-view="cur" data-source="season_status" data-field="season">—</span> only, updated after every game.</span><span data-show="vt" hidden>Every Virginia Tech game since 2025-26.</span> How often he posts up, how efficient he is by spot, what happens when he passes out, and which side he finishes on.</p>
-    <p class="hx-take" id="take"><span data-show="season">This season</span><span data-show="vt" hidden>At Virginia Tech</span> he has <b data-draw="cell" data-source="post_by_view" data-field="poss" data-keys="spot=All" data-fmt="int">—</b> post-ups in <b data-draw="cell" data-source="post_by_view" data-field="games" data-keys="spot=All" data-fmt="int">—</b> games, <b data-draw="cell" data-source="post_by_view" data-field="per_game" data-keys="spot=All" data-fmt="dec1">—</b> a game and <b data-draw="cell" data-source="post_by_view" data-field="share_of_plays" data-keys="spot=All" data-fmt="pct1">—</b> of his plays, at <b data-draw="cell" data-source="post_by_view" data-field="ppp" data-keys="spot=All" data-fmt="ppp">—</b> points per post-up.<span data-draw="spot-gate"></span><span data-part="most"> His most common spot is <b data-draw="spot" data-which="most" data-what="name">—</b> (<b data-draw="spot" data-which="most" data-what="poss">—</b> post-ups, <b data-draw="spot" data-which="most" data-what="ppp">—</b> PPP)</span><span data-part="best">, but <b data-draw="spot" data-which="best" data-what="name">—</b> has been his best spot (<b data-draw="spot" data-which="best" data-what="ppp">—</b> PPP on <b data-draw="spot" data-which="best" data-what="poss">—</b>)</span><span data-part="most">.</span><span data-draw="side-gate"></span><span data-part="far"> He finishes far better on the <b data-draw="side-word">—</b> side of the rim:</span><span data-part="better"> He finishes better on the <b data-draw="side-word">—</b> side of the rim:</span><span data-part="same"> He finishes about the same on both sides of the rim:</span><span data-part="sides"> <b data-draw="cell" data-source="zones_by_view" data-field="fg_pct" data-keys="zone=Paint (rim + short)&amp;side=Left" data-fmt="pct">—</b> on paint twos on the left (<span data-draw="cell" data-source="zones_by_view" data-field="fgm" data-keys="zone=Paint (rim + short)&amp;side=Left" data-fmt="int">—</span> of <span data-draw="cell" data-source="zones_by_view" data-field="fga" data-keys="zone=Paint (rim + short)&amp;side=Left" data-fmt="int">—</span>) vs <b data-draw="cell" data-source="zones_by_view" data-field="fg_pct" data-keys="zone=Paint (rim + short)&amp;side=Right" data-fmt="pct">—</b> on the right (<span data-draw="cell" data-source="zones_by_view" data-field="fgm" data-keys="zone=Paint (rim + short)&amp;side=Right" data-fmt="int">—</span> of <span data-draw="cell" data-source="zones_by_view" data-field="fga" data-keys="zone=Paint (rim + short)&amp;side=Right" data-fmt="int">—</span>).</span></p>
+    <p class="hx-sub" id="sub"><span data-show="season"><span data-draw="cell" data-view="cur" data-source="season_status" data-field="season">—</span> only, updated after every game.</span><span data-show="vt" hidden>Every Virginia Tech game since 2025-26.</span> “Points per 10 post-ups” is how many points come out of every 10 times he posts up.</p>
     <p class="hx-note" id="coverage"><span data-draw="cov-gate"></span>This season: shot data covers <span data-draw="cell" data-view="cur" data-source="season_status" data-field="pbp_games" data-fmt="int">—</span> of <span data-draw="cell" data-view="cur" data-source="season_status" data-field="games" data-fmt="int">—</span> games, through <span data-draw="cell" data-view="cur" data-source="season_status" data-field="last_pbp_game" data-fmt="date">—</span>.<span data-part="pending"> ESPN hasn’t posted play-by-play for <span data-draw="cell" data-view="cur" data-source="season_status" data-field="pending">—</span> yet; those shots get added on the next update.</span><span data-part="syn"> Synergy post-up numbers cover <span data-draw="cell" data-view="cur" data-source="season_status" data-field="synergy_games" data-fmt="int">—</span> games, through <span data-draw="cell" data-view="cur" data-source="season_status" data-field="synergy_through" data-fmt="date">—</span>.</span><span data-part="small"> Still a small sample.</span></p>
   </header>
 
-  <section class="hx-sec" id="frequency">
-    <h2 class="hx-h2">How often he posts up</h2>
-    <div class="hx-tiles">
-      <div class="hx-tile"><span class="hx-label">Post-ups</span><span class="hx-big" data-draw="cell" data-source="post_by_view" data-field="poss" data-keys="spot=All" data-fmt="int">—</span></div>
-      <div class="hx-tile"><span class="hx-label">Post-ups per game</span><span class="hx-big" data-draw="cell" data-source="post_by_view" data-field="per_game" data-keys="spot=All" data-fmt="dec1">—</span></div>
-      <div class="hx-tile"><span class="hx-label">Share of his plays</span><span class="hx-big" data-draw="cell" data-source="post_by_view" data-field="share_of_plays" data-keys="spot=All" data-fmt="pct1">—</span></div>
-      <div class="hx-tile"><span class="hx-label">Points per post-up</span><span class="hx-big" data-draw="cell" data-source="post_by_view" data-field="ppp" data-keys="spot=All" data-fmt="ppp">—</span></div>
-      <div class="hx-tile"><span class="hx-label">Turnovers on post-ups</span><span class="hx-big" data-draw="cell" data-source="post_by_view" data-field="tos" data-keys="spot=All" data-fmt="int">—</span><span class="hx-label"><span data-draw="cell" data-source="post_by_view" data-field="to_pct" data-keys="spot=All" data-fmt="pct1">—</span> of post-ups</span></div>
-      <div class="hx-tile"><span class="hx-label">Fouls drawn (free-throw trips)</span><span class="hx-big" data-draw="cell" data-source="post_by_view" data-field="ft_trips" data-keys="spot=All" data-fmt="int">—</span><span class="hx-label"><span data-draw="cell" data-source="post_by_view" data-field="ft_pct" data-keys="spot=All" data-fmt="pct1">—</span> of post-ups</span></div>
-      <div class="hx-tile"><span class="hx-label">Post-area 2s per game</span><span class="hx-big" data-draw="cell" data-source="view_info" data-field="post_area_per_game" data-fmt="dec1">—</span></div>
-      <div class="hx-tile"><span class="hx-label">Hooks and turnarounds, made / tried</span><span class="hx-big"><span data-draw="cell" data-source="view_info" data-field="post_moves_made" data-fmt="int">—</span> / <span data-draw="cell" data-source="view_info" data-field="post_moves" data-fmt="int">—</span></span></div>
-    </div>
-    <p class="hx-note">Turnovers and fouls drawn count only post-ups he finished himself. Post-area 2s are shots from the short paint and the nail or high post, not counting shots at the rim.</p>
+  <section class="hx-card hx-bl" id="bottom-line">
+    <h2 class="hx-h2">The bottom line</h2>
+    <ul class="hx-bl-list" data-draw="bottom-line"></ul>
+  </section>
 
-    <div class="hx-card" id="by-season">
-      <h3 class="hx-h3">Post-ups by season</h3>
-      <p class="hx-note">The row in bold is the one the rest of the page is showing. Synergy games can trail the ESPN game count until the next export.</p>
-      <div class="hx-scroll">
-        <table class="hx-table" data-source="post_by_view" data-row-key="view,spot">
-          <thead><tr><th data-field="view">Season</th><th data-field="team">Team</th><th data-field="games" class="num">Games</th><th data-field="poss" class="num">Post-ups</th><th data-field="per_game" class="num">Per game</th><th data-field="share_of_plays" class="num">Share of plays</th><th data-field="ppp" class="num">PPP</th></tr></thead>
-          <tbody data-draw="season-rows"></tbody>
-        </table>
-      </div>
+  <section class="hx-sec" id="shoot-pass">
+    <h2 class="hx-h2">Shoot or pass out of the post?</h2>
+    <p class="hx-note">Longer bar = more points. “He keeps it” is anything he finishes himself: a shot, getting fouled or a turnover. “He passes out” counts what the teammate he found scored.</p>
+    <div class="hx-card">
+      <div class="hx-legend"><span><i class="hx-sw" data-draw="swatch" data-i="0"></i> He keeps it</span><span><i class="hx-sw" data-draw="swatch" data-i="1"></i> He passes out</span></div>
+      <div data-draw="shoot-pass"></div>
+    </div>
+    <div class="hx-tiles">
+      <div class="hx-tile"><span class="hx-label">Turnovers when he keeps it</span><span class="hx-big" data-draw="cell" data-source="post_by_view" data-field="tos" data-keys="spot=All" data-fmt="int">—</span><span class="hx-label">about 1 in <span data-draw="cell" data-source="post_by_view" data-field="to_one_in" data-keys="spot=All" data-fmt="int">—</span> post-ups</span></div>
+      <div class="hx-tile"><span class="hx-label">Fouled when he keeps it</span><span class="hx-big" data-draw="cell" data-source="post_by_view" data-field="ft_trips" data-keys="spot=All" data-fmt="int">—</span><span class="hx-label">trips to the free-throw line</span></div>
     </div>
   </section>
 
-  <section class="hx-sec" id="spots">
-    <h2 class="hx-h2">Right block, left block or flash middle</h2>
-    <p class="hx-note">Post-ups by spot is where the post-up started. FG% by zone and side is where the shot went up, so a right-block catch finished with a hook across the lane can count as a middle or left-side shot there.</p>
+  <section class="hx-sec" id="sides">
+    <h2 class="hx-h2">Which side is he better on?</h2>
     <div class="hx-grid">
       <div class="hx-card" id="synergy-spots">
-        <h3 class="hx-h3">Post-ups by spot</h3>
-        <p class="hx-note">Bar length is how many post-ups started there. PPP is points per post-up.</p>
-        <div class="hx-chart" data-draw="spots" data-source="post_by_view"></div>
+        <h3 class="hx-h3">Where he sets up</h3>
+        <p class="hx-note">Points per 10 post-ups from each spot, when he keeps it. Longer bar = more points.</p>
+        <div data-draw="spots" data-source="post_by_view"></div>
       </div>
+        <div class="hx-card" id="finish-side">
+          <h3 class="hx-h3">Which side of the rim he finishes on</h3>
+          <p class="hx-note">Shots at the rim and in the short paint, split by which side of the basket they went up on. Higher is better.</p>
+          <div class="hx-lr">
+            <div class="hx-tile"><span class="hx-label">Left side</span><span class="hx-big" data-draw="cell" data-source="zones_by_view" data-field="fg_pct" data-keys="zone=Paint (rim + short)&amp;side=Left" data-fmt="pct">—</span><span class="hx-label"><span data-draw="cell" data-source="zones_by_view" data-field="fgm" data-keys="zone=Paint (rim + short)&amp;side=Left" data-fmt="int">—</span> of <span data-draw="cell" data-source="zones_by_view" data-field="fga" data-keys="zone=Paint (rim + short)&amp;side=Left" data-fmt="int">—</span></span></div>
+            <div class="hx-tile"><span class="hx-label">Right side</span><span class="hx-big" data-draw="cell" data-source="zones_by_view" data-field="fg_pct" data-keys="zone=Paint (rim + short)&amp;side=Right" data-fmt="pct">—</span><span class="hx-label"><span data-draw="cell" data-source="zones_by_view" data-field="fgm" data-keys="zone=Paint (rim + short)&amp;side=Right" data-fmt="int">—</span> of <span data-draw="cell" data-source="zones_by_view" data-field="fga" data-keys="zone=Paint (rim + short)&amp;side=Right" data-fmt="int">—</span></span></div>
+          </div>
+          <p class="hx-note">Shots straight under or in front of the rim count as middle and are left out of both.</p>
+        </div>
+        <div class="hx-card" id="drives">
+          <h3 class="hx-h3">Which way he drives</h3>
+          <p class="hx-note">All of his drives, not only post-ups. How often is his share of drives; made is the percent of his shots on those drives that went in.</p>
+          <div class="hx-scroll">
+            <table class="hx-table" data-source="drives" data-row-key="season,direction">
+              <thead><tr><th data-field="season">Season</th><th data-field="direction">Direction</th><th data-field="share" class="num">How often</th><th data-field="fg_pct" class="num">Made</th></tr></thead>
+              <tbody data-draw="drive-rows"></tbody>
+            </table>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <section class="hx-sec" id="volume">
+    <h2 class="hx-h2">How much he posts up</h2>
+    <div class="hx-tiles">
+      <div class="hx-tile"><span class="hx-label">Post-ups (his own)</span><span class="hx-big" data-draw="cell" data-source="post_by_view" data-field="poss" data-keys="spot=All" data-fmt="int">—</span></div>
+      <div class="hx-tile"><span class="hx-label">Post-ups a game</span><span class="hx-big" data-draw="cell" data-source="post_by_view" data-field="per_game" data-keys="spot=All" data-fmt="dec1">—</span></div>
+      <div class="hx-tile"><span class="hx-label">Share of his plays</span><span class="hx-big" data-draw="cell" data-source="post_by_view" data-field="share_of_plays" data-keys="spot=All" data-fmt="pct">—</span></div>
+    </div>
+  </section>
+
+  <details class="hx-details hx-more" id="more">
+    <summary>More detail: full tables, shot chart, hooks and turnarounds, game by game</summary>
+    <div class="hx-more-body">
+        <div class="hx-card" id="by-season">
+          <h3 class="hx-h3">Post-ups by season</h3>
+          <p class="hx-note">The row in bold is the one the rest of the page is showing. Synergy games can trail the ESPN game count until the next export.</p>
+          <div class="hx-scroll">
+            <table class="hx-table" data-source="post_by_view" data-row-key="view,spot">
+              <thead><tr><th data-field="view">Season</th><th data-field="team">Team</th><th data-field="games" class="num">Games</th><th data-field="poss" class="num">Post-ups</th><th data-field="per_game" class="num">Per game</th><th data-field="share_of_plays" class="num">Share of plays</th><th data-field="ppp" class="num">PPP</th></tr></thead>
+              <tbody data-draw="season-rows"></tbody>
+            </table>
+          </div>
+        </div>
+        </div>
+        <div class="hx-card">
+          <h3 class="hx-h3">Every post-up, shoot or pass (Synergy)</h3>
+          <p class="hx-note">Kept it is his own shot, free throws or turnover. PPP is points per post-up (multiply by 10 for points per 10). Share is of that situation’s post-ups. Percentile is the Synergy PPP percentile for the total. Help commits to him means a second defender came over; a hard double is a full double-team.</p>
+          <div class="hx-scroll">
+            <table class="hx-table" data-source="passes_by_view" data-row-key="view,situation,finish">
+              <thead><tr><th data-field="situation">Situation</th><th data-field="finish">How it ended</th><th data-field="poss" class="num">Post-ups</th><th data-field="share" class="num">Share</th><th data-field="pts" class="num">Points</th><th data-field="ppp" class="num">PPP</th><th data-field="percentile" class="num">Percentile</th></tr></thead>
+              <tbody data-draw="pass-rows"></tbody>
+            </table>
+          </div>
+        </div>
       <div class="hx-card" id="zones">
         <h3 class="hx-h3">FG% by zone and side</h3>
         <p class="hx-note">Made/attempted, then FG%. Darker cells shot better. At rim is within 4 ft of the basket.</p>
         <div data-draw="zonegrid" data-source="zones_by_view"></div>
       </div>
-    </div>
-  </section>
-
-  <section class="hx-sec" id="passing">
-    <h2 class="hx-h2">Keep it or pass it</h2>
-    <p class="hx-note">The post-up numbers above count only touches he finished himself. This adds the ones he passed out of to a spot-up shooter or a cutter, from Synergy’s post-ups including passes. Points on a pass are what the teammate scored on that possession.</p>
-    <span data-draw="pass-gate" hidden></span>
-    <p class="hx-note" data-part="none" hidden>No Synergy pass data has been added yet.</p>
-    <p class="hx-take" data-part="has"><span data-show="season">This season</span><span data-show="vt" hidden>At Virginia Tech</span> he passed out of <b data-draw="cell" data-source="passes_by_view" data-field="poss" data-keys="situation=All post-ups&amp;finish=Passed out" data-fmt="int">—</b> of <b data-draw="cell" data-source="passes_by_view" data-field="poss" data-keys="situation=All post-ups&amp;finish=All" data-fmt="int">—</b> post-ups. Those passes produced <b data-draw="cell" data-source="passes_by_view" data-field="ppp" data-keys="situation=All post-ups&amp;finish=Passed out" data-fmt="ppp">—</b> points per possession, vs <b data-draw="cell" data-source="passes_by_view" data-field="ppp" data-keys="situation=All post-ups&amp;finish=Kept it" data-fmt="ppp">—</b> when he kept it. Against a hard double, he kept it <b data-draw="cell" data-source="passes_by_view" data-field="poss" data-keys="situation=Hard double&amp;finish=Kept it" data-fmt="int">—</b> times for <b data-draw="cell" data-source="passes_by_view" data-field="ppp" data-keys="situation=Hard double&amp;finish=Kept it" data-fmt="ppp">—</b> PPP and passed out <b data-draw="cell" data-source="passes_by_view" data-field="poss" data-keys="situation=Hard double&amp;finish=Passed out" data-fmt="int">—</b> times for <b data-draw="cell" data-source="passes_by_view" data-field="ppp" data-keys="situation=Hard double&amp;finish=Passed out" data-fmt="ppp">—</b> PPP.</p>
-    <div class="hx-tiles" data-part="has">
-      <div class="hx-tile"><span class="hx-label">Post-ups including passes</span><span class="hx-big" data-draw="cell" data-source="passes_by_view" data-field="poss" data-keys="situation=All post-ups&amp;finish=All" data-fmt="int">—</span></div>
-      <div class="hx-tile"><span class="hx-label">PPP including passes</span><span class="hx-big" data-draw="cell" data-source="passes_by_view" data-field="ppp" data-keys="situation=All post-ups&amp;finish=All" data-fmt="ppp">—</span></div>
-      <div class="hx-tile"><span class="hx-label">Passes out of the post</span><span class="hx-big" data-draw="cell" data-source="passes_by_view" data-field="poss" data-keys="situation=All post-ups&amp;finish=Passed out" data-fmt="int">—</span></div>
-      <div class="hx-tile"><span class="hx-label">PPP on passes out</span><span class="hx-big" data-draw="cell" data-source="passes_by_view" data-field="ppp" data-keys="situation=All post-ups&amp;finish=Passed out" data-fmt="ppp">—</span></div>
-    </div>
-    <div class="hx-card" data-part="has">
-      <h3 class="hx-h3">How his post-ups ended</h3>
-      <p class="hx-note">Kept it is his own shot, free throws or turnover. Share is of that situation’s post-ups. Percentile is the Synergy PPP percentile for the total. Help commits to him means a second defender came over; a hard double is a full double-team.</p>
-      <div class="hx-scroll">
-        <table class="hx-table" data-source="passes_by_view" data-row-key="view,situation,finish">
-          <thead><tr><th data-field="situation">Situation</th><th data-field="finish">How it ended</th><th data-field="poss" class="num">Post-ups</th><th data-field="share" class="num">Share</th><th data-field="pts" class="num">Points</th><th data-field="ppp" class="num">PPP</th><th data-field="percentile" class="num">Percentile</th></tr></thead>
-          <tbody data-draw="pass-rows"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="hx-sec" id="shot-explorer">
-    <h2 class="hx-h2">Shot explorer</h2>
-    <p class="hx-note">Every 2-point attempt in the games shown, colored by shot type. Filled dots are makes and rings are misses. Pick shot types, a side of the floor or a result to narrow it down, or click any cell in the table to see one shot type on one side. Hover or tap a dot to see the play.</p>
-    <div class="hx-card">
-      <div class="hx-ctrls">
-        <div class="hx-ctrl hx-ctrl-wide">
-          <span class="hx-label">Shot type (pick one or more)</span>
-          <div class="hx-chips" data-draw="shot-kinds" data-source="shots"></div>
+    <section class="hx-sec" id="shot-explorer">
+      <h2 class="hx-h3">Shot chart</h2>
+      <p class="hx-note">Every 2-point attempt in the games shown, colored by shot type. Filled dots are makes and rings are misses. Pick shot types, a side of the floor or a result to narrow it down, or click any cell in the table to see one shot type on one side. Hover or tap a dot to see the play.</p>
+      <div class="hx-card">
+        <div class="hx-ctrls">
+          <div class="hx-ctrl hx-ctrl-wide">
+            <span class="hx-label">Shot type (pick one or more)</span>
+            <div class="hx-chips" data-draw="shot-kinds" data-source="shots"></div>
+          </div>
+          <div class="hx-ctrl">
+            <span class="hx-label">Side of the floor</span>
+            <div class="hx-seg" role="group" aria-label="Side of the floor">
+              <button type="button" data-side="All" aria-pressed="true">All</button>
+              <button type="button" data-side="Left" aria-pressed="false">Left</button>
+              <button type="button" data-side="Middle" aria-pressed="false">Middle</button>
+              <button type="button" data-side="Right" aria-pressed="false">Right</button>
+            </div>
+          </div>
+          <div class="hx-ctrl">
+            <span class="hx-label">Result</span>
+            <div class="hx-seg" role="group" aria-label="Result">
+              <button type="button" data-result="All" aria-pressed="true">All</button>
+              <button type="button" data-result="Made" aria-pressed="false">Made</button>
+              <button type="button" data-result="Missed" aria-pressed="false">Missed</button>
+            </div>
+          </div>
+          <button type="button" class="hx-reset">Clear filters</button>
         </div>
-        <div class="hx-ctrl">
-          <span class="hx-label">Side of the floor</span>
-          <div class="hx-seg" role="group" aria-label="Side of the floor">
-            <button type="button" data-side="All" aria-pressed="true">All</button>
-            <button type="button" data-side="Left" aria-pressed="false">Left</button>
-            <button type="button" data-side="Middle" aria-pressed="false">Middle</button>
-            <button type="button" data-side="Right" aria-pressed="false">Right</button>
+        <div class="hx-lab">
+          <div class="hx-court" data-draw="shot-court" data-source="shots"></div>
+          <div class="hx-labside">
+            <p class="hx-sum" data-draw="shot-sum" data-source="shots">—</p>
+            <h3 class="hx-h3">FG% by shot type and side</h3>
+            <p class="hx-note">Made/attempted, then FG%. Darker cells shot better. Click a cell to show those shots on the court.</p>
+            <div data-draw="shot-matrix" data-source="shots"></div>
           </div>
         </div>
-        <div class="hx-ctrl">
-          <span class="hx-label">Result</span>
-          <div class="hx-seg" role="group" aria-label="Result">
-            <button type="button" data-result="All" aria-pressed="true">All</button>
-            <button type="button" data-result="Made" aria-pressed="false">Made</button>
-            <button type="button" data-result="Missed" aria-pressed="false">Missed</button>
-          </div>
-        </div>
-        <button type="button" class="hx-reset">Clear filters</button>
+        <p class="hx-note">Side is which side of the rim the shot went up on; middle is within 2 ft of the center of the rim.</p>
       </div>
-      <div class="hx-lab">
-        <div class="hx-court" data-draw="shot-court" data-source="shots"></div>
-        <div class="hx-labside">
-          <p class="hx-sum" data-draw="shot-sum" data-source="shots">—</p>
-          <h3 class="hx-h3">FG% by shot type and side</h3>
-          <p class="hx-note">Made/attempted, then FG%. Darker cells shot better. Click a cell to show those shots on the court.</p>
-          <div data-draw="shot-matrix" data-source="shots"></div>
-        </div>
-      </div>
-      <p class="hx-note">Side is which side of the rim the shot went up on; middle is within 2 ft of the center of the rim.</p>
-    </div>
-  </section>
-
-  <section class="hx-sec" id="direction">
-    <h2 class="hx-h2">Is he better going right or left?</h2>
-    <p class="hx-note">Two views of it: which side of the rim he finishes on, and which way he goes when he drives (all drives, not only post-ups).</p>
-    <div class="hx-grid">
-      <div class="hx-card" id="finish-side">
-        <h3 class="hx-h3">Paint twos by side of the rim</h3>
-        <p class="hx-note">Shots at the rim and in the short paint, split by which side of the basket they went up on.</p>
-        <div class="hx-lr">
-          <div class="hx-tile"><span class="hx-label">Left side</span><span class="hx-big" data-draw="cell" data-source="zones_by_view" data-field="fg_pct" data-keys="zone=Paint (rim + short)&amp;side=Left" data-fmt="pct">—</span><span class="hx-label"><span data-draw="cell" data-source="zones_by_view" data-field="fgm" data-keys="zone=Paint (rim + short)&amp;side=Left" data-fmt="int">—</span> of <span data-draw="cell" data-source="zones_by_view" data-field="fga" data-keys="zone=Paint (rim + short)&amp;side=Left" data-fmt="int">—</span></span></div>
-          <div class="hx-tile"><span class="hx-label">Right side</span><span class="hx-big" data-draw="cell" data-source="zones_by_view" data-field="fg_pct" data-keys="zone=Paint (rim + short)&amp;side=Right" data-fmt="pct">—</span><span class="hx-label"><span data-draw="cell" data-source="zones_by_view" data-field="fgm" data-keys="zone=Paint (rim + short)&amp;side=Right" data-fmt="int">—</span> of <span data-draw="cell" data-source="zones_by_view" data-field="fga" data-keys="zone=Paint (rim + short)&amp;side=Right" data-fmt="int">—</span></span></div>
-        </div>
-        <p class="hx-note">Shots straight under or in front of the rim count as middle and are left out of both.</p>
-      </div>
-      <div class="hx-card" id="drives">
-        <h3 class="hx-h3">Drive direction</h3>
-        <p class="hx-note">From Synergy, so it runs through the last Synergy export.</p>
-        <div class="hx-scroll">
-          <table class="hx-table" data-source="drives" data-row-key="season,direction">
-            <thead><tr><th data-field="season">Season</th><th data-field="direction">Direction</th><th data-field="share" class="num">Share of drives</th><th data-field="fg_pct" class="num">FG%</th><th data-field="ppp" class="num">PPP</th></tr></thead>
-            <tbody data-draw="drive-rows"></tbody>
+    </section>
+    <section class="hx-sec" id="moves">
+      <h2 class="hx-h3">Hooks and turnarounds</h2>
+      <p class="hx-note">Every hook and turnaround, with game and clock.</p>
+      <div class="hx-card">
+        <div class="hx-scroll hx-movebox">
+          <table class="hx-table" data-source="shots" data-row-key="shot_id">
+            <thead><tr><th data-field="date">Date</th><th data-field="opponent">Opponent</th><th data-field="half">Half</th><th data-field="clock">Clock</th><th data-field="post_move">Move</th><th data-field="zone">Zone</th><th data-field="side">Side</th><th data-field="made">Result</th></tr></thead>
+            <tbody data-draw="move-rows"></tbody>
           </table>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="hx-sec" id="moves">
-    <h2 class="hx-h2">Hooks and turnarounds</h2>
-    <p class="hx-note">Every hook and turnaround, with game and clock.</p>
-    <div class="hx-card">
-      <div class="hx-scroll hx-movebox">
-        <table class="hx-table" data-source="shots" data-row-key="shot_id">
-          <thead><tr><th data-field="date">Date</th><th data-field="opponent">Opponent</th><th data-field="half">Half</th><th data-field="clock">Clock</th><th data-field="post_move">Move</th><th data-field="zone">Zone</th><th data-field="side">Side</th><th data-field="made">Result</th></tr></thead>
-          <tbody data-draw="move-rows"></tbody>
-        </table>
+    </section>
+    <section class="hx-sec" id="games">
+      <h2 class="hx-h3">Game by game</h2>
+      <div class="hx-card">
+        <h3 class="hx-h3">Post-area 2-point attempts per game</h3>
+        <p class="hx-note">Short paint plus nail or high post, not counting shots at the rim. Dark is made, light is missed.</p>
+        <div class="hx-chart" data-draw="games" data-source="per_game"></div>
       </div>
+    </section>
     </div>
-  </section>
-
-  <section class="hx-sec" id="games">
-    <h2 class="hx-h2">Game by game</h2>
-    <div class="hx-card">
-      <h3 class="hx-h3">Post-area 2-point attempts per game</h3>
-      <p class="hx-note">Short paint plus nail or high post, not counting shots at the rim. Dark is made, light is missed.</p>
-      <div class="hx-chart" data-draw="games" data-source="per_game"></div>
-    </div>
-  </section>
+  </details>
 
   <details class="hx-details" id="notes">
     <summary>Definitions</summary>
     <dl>
+      <dt>Points per 10 post-ups</dt><dd>Points scored for every 10 post-ups. The detail tables and Synergy show the same thing as PPP (points per post-up), so 0.759 PPP is 7.6 points per 10.</dd>
       <dt>Zones</dt><dd>At rim: within 4 ft. Short paint: 4 to 11 ft and no more than 10 ft out from the basket. Nail or high post: within 7 ft of the middle of the floor, 10 to 17 ft out. Side: 2 ft or more off the middle of the rim.</dd>
-      <dt>Post-ups vs. shots</dt><dd>Post-up counts and PPP include post touches that end in his shot, his free throws or his turnover. Touches he passes out of are not in them; those are in Keep it or pass it. The shot chart and zone numbers only include his 2-point attempts.</dd>
+      <dt>Post-ups vs. shots</dt><dd>Post-up counts and PPP include post touches that end in his shot, his free throws or his turnover. Touches he passes out of are not in them; those are in Shoot or pass out of the post. The shot chart and zone numbers only include his 2-point attempts.</dd>
       <dt>Sources</dt><dd>Shot locations, shot types and minutes come from ESPN play-by-play and update after every game. Post-ups by spot, PPP, share of plays, turnovers, fouls drawn, passes out of the post and drive direction come from Synergy and update when a new export is added. 2025-26 shot types were relabeled from VT stats where ESPN only said "jumper".</dd>
     </dl>
   </details>
@@ -267,7 +272,7 @@ window.hx = (() => {
     document.querySelectorAll('[data-show]').forEach((e) => { e.hidden = e.dataset.show !== m; });
   });
   const ord = (n) => { const s = ['th', 'st', 'nd', 'rd'], m = n % 100; return n + (s[(m - 20) % 10] || s[m] || s[0]); };
-  const F = { int: d3.format(','), pct: d3.format('.0%'), pct1: d3.format('.1%'), ppp: d3.format('.3f'), dec1: d3.format('.1f'), ord, date: (d) => d3.utcFormat('%b %-d')(new Date(d + 'T00:00:00Z')) };
+  const F = { int: d3.format(','), pct: d3.format('.0%'), pct1: d3.format('.1%'), ppp: d3.format('.3f'), dec1: d3.format('.1f'), p10: (v) => d3.format('.1f')(v * 10), ord, date: (d) => d3.utcFormat('%b %-d')(new Date(d + 'T00:00:00Z')) };
   const fmt = (val, f) => (val == null || Number.isNaN(val)) ? '—' : (F[f] ? F[f](val) : String(val));
   const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D').replace(/,/g, '%2C');
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -298,7 +303,7 @@ dash.calc('post_by_view', {
       // Turnovers and free-throw trips only exist for seasons whose export has them, so a total is shown only when every season does.
       const all = (f) => ss.every((s) => s[f] != null) ? ss.reduce((a, s) => a + s[f], 0) : null;
       const tos = all('postup_tos'), fts = all('postup_ft_trips');
-      out.push({ view: v, spot: 'All', team, games, poss, pts, ppp: pp == null ? null : r3(pp), per_game: pg == null ? null : Math.round(pg * 10) / 10, share_of_plays: sh == null ? null : r3(sh), share_of_postups: 1, percentile: v === 'vt' ? null : ss[0].percentile, tos, to_pct: tos == null ? null : r3(div(tos, poss)), ft_trips: fts, ft_pct: fts == null ? null : r3(div(fts, poss)) });
+      out.push({ view: v, spot: 'All', team, games, poss, pts, ppp: pp == null ? null : r3(pp), per_game: pg == null ? null : Math.round(pg * 10) / 10, share_of_plays: sh == null ? null : r3(sh), share_of_postups: 1, percentile: v === 'vt' ? null : ss[0].percentile, tos, to_pct: tos == null ? null : r3(div(tos, poss)), to_one_in: tos ? Math.round(poss / tos) : null, ft_trips: fts, ft_pct: fts == null ? null : r3(div(fts, poss)) });
       for (const spot of ['Right block', 'Left block', 'Flash middle']) {
         const sr = rows.filter((r) => r.spot === spot);
         if (!sr.length) continue;
@@ -423,52 +428,12 @@ dash.draw('cell', (el) => {
   el.textContent = row ? hx.fmt(row[el.dataset.field], el.dataset.fmt) : '—';
 });
 
-// Which spot he uses most and which is his best (3+ post-ups), for the view shown.
-const spotPick = () => {
-  const d = dash.data('post_by_view');
-  if (d.status !== 'ok' || !d.data) return {};
-  const spots = d.data.filter((r) => r.view === hx.view() && r.spot !== 'All' && r.poss > 0);
-  const most = spots.slice().sort((a, b) => b.poss - a.poss)[0];
-  const best = spots.filter((r) => r.poss >= 3).sort((a, b) => b.ppp - a.ppp)[0];
-  return { most, best: best && most && best.spot !== most.spot ? best : null };
-};
-// Paint twos left vs right for the view shown, once both sides have 3+ attempts.
-const sidePick = () => {
-  const d = dash.data('zones_by_view');
-  if (d.status !== 'ok' || !d.data) return null;
-  const at = (side) => d.data.find((r) => r.view === hx.view() && r.zone === 'Paint (rim + short)' && r.side === side);
-  const L = at('Left'), R = at('Right');
-  if (!L || !R || L.fga < 3 || R.fga < 3) return null;
-  const gap = L.fg_pct - R.fg_pct;
-  return { side: gap >= 0 ? 'left' : 'right', size: Math.abs(gap) >= 0.1 ? 'far' : Math.abs(gap) >= 0.03 ? 'better' : 'same' };
-};
 const showParts = (el, on) => {
   el.parentElement.querySelectorAll('[data-part]').forEach((p) => { if (p.dataset.part in on) p.hidden = !on[p.dataset.part]; });
 };
 
-dash.draw('spot-gate', (el) => {
-  const { most, best } = spotPick();
-  showParts(el, { most: !!most, best: !!best });
-});
-
-dash.draw('spot', (el) => {
-  const r = spotPick()[el.dataset.which];
-  if (!r) { el.textContent = '—'; return; }
-  el.dataset.source = 'post_by_view';
-  el.dataset.where = 'view=' + hx.enc(r.view) + '&spot=' + hx.enc(r.spot);
-  if (el.dataset.what === 'name') { el.dataset.field = 'spot'; el.textContent = r.spot === 'Flash middle' ? 'flash middle' : 'the ' + r.spot.toLowerCase(); }
-  else { el.dataset.field = el.dataset.what; el.textContent = hx.fmt(r[el.dataset.what], el.dataset.what === 'ppp' ? 'ppp' : 'int'); }
-});
-
-dash.draw('side-gate', (el) => {
-  const s = sidePick();
-  showParts(el, { far: !!s && s.size === 'far', better: !!s && s.size === 'better', same: !!s && s.size === 'same', sides: !!s });
-});
-
-dash.draw('side-word', (el) => {
-  const s = sidePick();
-  el.textContent = s ? s.side : '—';
-});
+// Charts measure their width, so draw them again when a collapsed section opens.
+document.querySelectorAll('.hx details').forEach((d) => d.addEventListener('toggle', () => { if (d.open && dash.redraw) dash.redraw(); }));
 
 dash.draw('cov-gate', (el) => {
   const d = dash.data('season_status');
@@ -491,27 +456,99 @@ dash.draw('season-rows', (tb) => {
   });
 });
 
+// Horizontal bars: groups of { title, rows: [{ label, value (points per post-up), n, color }] }.
+const barRows = (el, groups, max, room = 60) => {
+  const grid = document.createElement('div');
+  grid.className = 'hx-sp';
+  groups.forEach(({ title, rows }) => {
+    if (title) { const g = document.createElement('div'); g.className = 'g'; g.textContent = title; grid.appendChild(g); }
+    rows.forEach((r) => {
+      const name = document.createElement('span'); name.textContent = r.label;
+      const cell = document.createElement('div'); cell.className = 'r';
+      const bar = document.createElement('div'); bar.className = 'hx-bar'; bar.style.width = (Math.max(r.value || 0, 0) / max * room) + '%'; bar.style.maxWidth = 'min(60%, 18rem)'; bar.style.background = r.color;
+      const lab = document.createElement('span');
+      const b = document.createElement('b'); b.textContent = hx.fmt(r.value, 'p10');
+      lab.append(b, ' per 10 (' + r.n + (r.n === 1 ? ' time)' : ' times)'));
+      cell.append(bar, lab);
+      grid.append(name, cell);
+    });
+  });
+  el.appendChild(grid);
+};
+
+dash.draw('swatch', (el) => { el.style.background = dash.colors[+el.dataset.i]; });
+
+dash.draw('shoot-pass', (el) => {
+  el.replaceChildren();
+  const d = dash.data('passes_by_view');
+  if (d.status !== 'ok') return;
+  const v = hx.view();
+  const at = (s, f) => d.data.find((r) => r.view === v && r.situation === s && r.finish === f);
+  const groups = [['All post-ups', 'All post-ups'], ['Defense commits', 'When a second defender comes'], ['Hard double', 'When he is double-teamed']]
+    .filter(([s]) => at(s, 'All'))
+    .map(([s, title]) => ({ title, rows: [['Kept it', 'He keeps it', 0], ['Passed out', 'He passes out', 1]].map(([f, label, i]) => ({ label, value: at(s, f).ppp || 0, n: at(s, f).poss, color: dash.colors[i] })) }));
+  if (!groups.length) { const p = document.createElement('p'); p.className = 'hx-note'; p.textContent = 'No Synergy pass data has been added yet.'; el.appendChild(p); return; }
+  barRows(el, groups, Math.max(1.4, ...groups.flatMap((g) => g.rows.map((r) => r.value))));
+});
+
 dash.draw('spots', (el) => {
   el.replaceChildren();
   const d = dash.data('post_by_view');
   if (d.status !== 'ok') return;
+  const rows = d.data.filter((r) => r.view === hx.view() && r.spot !== 'All');
+  barRows(el, [{ rows: rows.map((r) => ({ label: r.spot, value: r.ppp, n: r.poss, color: dash.colors[0] })) }], Math.max(1.4, ...rows.map((r) => r.ppp)), 35);
+});
+
+// Plain-English summary for the view shown. Each line only appears when there's data for it.
+dash.draw('bottom-line', (el) => {
+  el.replaceChildren();
   const v = hx.view();
-  const rows = d.data.filter((r) => r.view === v && r.spot !== 'All');
-  const grid = document.createElement('div');
-  grid.className = 'hx-spots';
-  const head = ['Spot', 'Post-ups', 'PPP'];
-  head.forEach((h) => { const s = document.createElement('span'); s.className = 'hx-label'; s.textContent = h; grid.appendChild(s); });
-  const maxP = d3.max(rows, (r) => r.poss) || 1;
-  rows.forEach((r) => {
-    const name = document.createElement('span'); name.textContent = r.spot;
-    const cell = document.createElement('div'); cell.style.display = 'flex'; cell.style.alignItems = 'center'; cell.style.gap = '0.5rem';
-    const bar = document.createElement('div'); bar.className = 'hx-bar'; bar.style.width = (r.poss / maxP * 70) + '%'; bar.style.background = dash.colors[0];
-    const lab = document.createElement('span'); lab.textContent = r.poss + ' (' + hx.fmt(r.share_of_postups, 'pct') + ')';
-    cell.append(bar, lab);
-    const ppp = document.createElement('b'); ppp.textContent = hx.fmt(r.ppp, 'ppp');
-    grid.append(name, cell, ppp);
-  });
-  el.appendChild(grid);
+  const get = (src) => { const d = dash.data(src); return d.status === 'ok' ? d.data : []; };
+  const pass = get('passes_by_view').filter((r) => r.view === v);
+  const post = get('post_by_view').filter((r) => r.view === v);
+  const zones = get('zones_by_view').filter((r) => r.view === v && r.zone === 'Paint (rim + short)');
+  const p10 = (x) => hx.fmt(x, 'p10');
+  const items = [];
+  const at = (s, f) => pass.find((r) => r.situation === s && r.finish === f);
+
+  const kept = at('All post-ups', 'Kept it'), out = at('All post-ups', 'Passed out');
+  if (kept && out) {
+    const gap = out.ppp - kept.ppp;
+    const head = gap >= 0.1 ? 'Passing out of the post has worked better than shooting.' : gap <= -0.1 ? 'Shooting out of the post has worked better than passing.' : 'Shooting and passing out of the post have worked about the same.';
+    items.push([head, ` When he keeps it, his post-ups score ${p10(kept.ppp)} points per 10. When he passes out, they score ${p10(out.ppp)} per 10.`]);
+  }
+
+  const hk = at('Defense commits', 'Kept it'), ho = at('Defense commits', 'Passed out');
+  if (hk && ho && hk.poss >= 3) {
+    items.push([hk.ppp < ho.ppp ? 'When help comes, he needs to move it.' : 'He has handled help well.', ` When a second defender came, he scored ${hk.pts} ${hk.pts === 1 ? 'point' : 'points'} on the ${hk.poss} times he kept it. Passing out of help scored ${p10(ho.ppp)} per 10 (${ho.poss} times).`]);
+  }
+
+  const all = post.find((r) => r.spot === 'All');
+  if (all && all.tos) items.push(['Turnovers:', ` about 1 in ${all.to_one_in} of the post-ups he keeps ends in a turnover (${all.tos} of ${all.poss}).`]);
+
+  const spots = post.filter((r) => r.spot !== 'All' && r.poss >= 3).sort((a, b) => b.ppp - a.ppp || b.poss - a.poss);
+  if (spots.length >= 2) {
+    const best = spots[0], worst = spots[spots.length - 1];
+    items.push([`Best spot: ${best.spot.toLowerCase()}`, ` (${p10(best.ppp)} points per 10, ${best.poss} post-ups). Weakest: ${worst.spot.toLowerCase()} (${p10(worst.ppp)} per 10, ${worst.poss} post-ups).`]);
+  }
+
+  const L = zones.find((r) => r.side === 'Left'), R = zones.find((r) => r.side === 'Right');
+  if (L && R && L.fga >= 3 && R.fga >= 3) {
+    const g = L.fg_pct - R.fg_pct;
+    const [hiW, hi, loW, lo] = g >= 0 ? ['left', L, 'right', R] : ['right', R, 'left', L];
+    const s = (z) => `${hx.fmt(z.fg_pct, 'pct')} (${z.fgm} of ${z.fga})`;
+    items.push(Math.abs(g) < 0.05
+      ? ['Finishing:', ` about the same on both sides of the rim: ${s(L)} on the left, ${s(R)} on the right.`]
+      : [`Finishes better on the ${hiW} side of the rim:`, ` ${s(hi)} made on the ${hiW} vs ${s(lo)} on the ${loW}.`]);
+  }
+
+  if (v !== 'vt') {
+    const dr = get('drives').filter((r) => r.season === v);
+    const dl = dr.find((r) => r.direction === 'Drives Left'), drr = dr.find((r) => r.direction === 'Drives Right');
+    if (dl && drr && dl.fg_pct != null && drr.fg_pct != null) items.push(['Driving:', ` he makes ${hx.fmt(dl.fg_pct, 'pct')} of his shots going left and ${hx.fmt(drr.fg_pct, 'pct')} going right.`]);
+  }
+
+  items.forEach(([head, rest]) => { const li = document.createElement('li'); const s = document.createElement('strong'); s.textContent = head; li.append(s, rest); el.appendChild(li); });
 });
 
 dash.draw('zonegrid', (el) => {
@@ -551,21 +588,15 @@ dash.draw('pass-rows', (tb) => {
   });
 });
 
-dash.draw('pass-gate', (el) => {
-  const d = dash.data('passes_by_view');
-  const has = d.status === 'ok' && d.data.some((r) => r.view === hx.view());
-  el.closest('section').querySelectorAll('[data-part]').forEach((p) => { p.hidden = p.dataset.part === 'none' ? has : !has; });
-});
-
 dash.draw('drive-rows', (tb) => {
   tb.replaceChildren();
   const d = dash.data('drives');
   if (d.status !== 'ok') return;
   const v = hx.view();
-  d.data.filter((r) => hx.inView(r.season, v)).forEach((r) => {
+  d.data.filter((r) => hx.inView(r.season, v) && r.share > 0).forEach((r) => {
     const tr = document.createElement('tr');
     tr.dataset.key = hx.enc(r.season) + ',' + hx.enc(r.direction);
-    [r.season, r.direction, hx.fmt(r.share, 'pct1'), hx.fmt(r.fg_pct, 'pct1'), hx.fmt(r.ppp, 'ppp')].forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i > 1) td.className = 'num'; tr.appendChild(td); });
+    [r.season, r.direction.replace('Drives ', ''), hx.fmt(r.share, 'pct'), hx.fmt(r.fg_pct, 'pct')].forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i > 1) td.className = 'num'; tr.appendChild(td); });
     tb.appendChild(tr);
   });
 });

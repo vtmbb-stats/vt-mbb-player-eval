@@ -1,19 +1,111 @@
 {
-  "_how_to_update": "Paste this season's Synergy numbers here after each export, then run: node postups/hansberry/update.js --push. 'games' is how many games the export covers; 'through' is the date of the last one. 'percentile' is the Post-Up PPP rank. Leave fg_pct/ppp null when Synergy shows no attempts.",
+  "_how_to_update": "Paste this season's Synergy numbers here after each export, then run: node postups/hansberry/update.js --push. 'games' is how many games the export covers; 'through' is the date of the last one. 'percentile' is the Post-Up PPP rank. Leave fg_pct/ppp null when Synergy shows no attempts. From the 'Post-Ups Including Passes' page: postup_tos / postup_ft_trips are TO% and %FT on the Post-Up row times its possessions; passes holds every row of that page (situation x how it ended: 'Kept it' is his Post-Up row, 'Pass to spot-up' and 'Pass to cutter' are the Spot-Up and Cut rows), plus the PPP rank of each situation's top row.",
   "2026-27": {
     "games": 8,
     "through": "2026-11-27",
     "postup_share": 0.252,
     "percentile": 22,
     "postups": [
-      { "spot": "Right block", "poss": 12, "pts": 12 },
-      { "spot": "Left block", "poss": 9, "pts": 2 },
-      { "spot": "Flash middle", "poss": 8, "pts": 8 }
+      {
+        "spot": "Right block",
+        "poss": 12,
+        "pts": 12
+      },
+      {
+        "spot": "Left block",
+        "poss": 9,
+        "pts": 2
+      },
+      {
+        "spot": "Flash middle",
+        "poss": 8,
+        "pts": 8
+      }
     ],
     "drives": [
-      { "direction": "Drives Left", "share": 0.5, "fg_pct": 0.5, "ppp": 0.778 },
-      { "direction": "Drives Right", "share": 0.5, "fg_pct": 0.25, "ppp": 0.778 },
-      { "direction": "Drives Straight", "share": 0, "fg_pct": null, "ppp": null }
-    ]
+      {
+        "direction": "Drives Left",
+        "share": 0.5,
+        "fg_pct": 0.5,
+        "ppp": 0.778
+      },
+      {
+        "direction": "Drives Right",
+        "share": 0.5,
+        "fg_pct": 0.25,
+        "ppp": 0.778
+      },
+      {
+        "direction": "Drives Straight",
+        "share": 0,
+        "fg_pct": null,
+        "ppp": null
+      }
+    ],
+    "postup_tos": 6,
+    "postup_ft_trips": 6,
+    "passes": {
+      "percentile": {
+        "All post-ups": 59,
+        "Defense commits": 65,
+        "Hard double": 71
+      },
+      "rows": [
+        {
+          "situation": "All post-ups",
+          "finish": "Kept it",
+          "poss": 29,
+          "pts": 22
+        },
+        {
+          "situation": "All post-ups",
+          "finish": "Pass to spot-up",
+          "poss": 18,
+          "pts": 24
+        },
+        {
+          "situation": "All post-ups",
+          "finish": "Pass to cutter",
+          "poss": 7,
+          "pts": 9
+        },
+        {
+          "situation": "Defense commits",
+          "finish": "Kept it",
+          "poss": 6,
+          "pts": 0
+        },
+        {
+          "situation": "Defense commits",
+          "finish": "Pass to spot-up",
+          "poss": 18,
+          "pts": 24
+        },
+        {
+          "situation": "Defense commits",
+          "finish": "Pass to cutter",
+          "poss": 7,
+          "pts": 9
+        },
+        {
+          "situation": "Hard double",
+          "finish": "Kept it",
+          "poss": 5,
+          "pts": 0
+        },
+        {
+          "situation": "Hard double",
+          "finish": "Pass to spot-up",
+          "poss": 14,
+          "pts": 17
+        },
+        {
+          "situation": "Hard double",
+          "finish": "Pass to cutter",
+          "poss": 4,
+          "pts": 6
+        }
+      ]
+    }
   }
 }

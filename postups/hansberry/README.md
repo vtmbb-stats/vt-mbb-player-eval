@@ -38,6 +38,12 @@ from Synergy, which has no public feed. After a new export, edit
 many games the Synergy numbers cover, so stale numbers are never mistaken
 for current ones.
 
+From the "Post-Ups Including Passes" export, also fill in `postup_tos` and
+`postup_ft_trips` (TO% and %FT on the Post-Up row times its possessions) and
+`passes`: one row per situation (All post-ups, Defense commits, Hard double)
+and how it ended (Kept it = the Post-Up row, Pass to spot-up, Pass to cutter),
+plus each situation's PPP rank. Earlier seasons live in `data.json`.
+
 ## Files
 
 - `update.js`: ESPN pull + build

@@ -5653,7 +5653,9 @@
    "games": 30,
    "minutes": 922,
    "postup_share": 0.137,
-   "percentile": 26
+   "percentile": 26,
+   "postup_tos": 11,
+   "postup_ft_trips": 8
   },
   {
    "season": "2026-27",
@@ -5662,6 +5664,8 @@
    "minutes": 247,
    "postup_share": 0.252,
    "percentile": 22,
+   "postup_tos": 6,
+   "postup_ft_trips": 6,
    "through": "2026-11-27"
   }
  ],
@@ -5745,6 +5749,166 @@
    "share": 0,
    "fg_pct": null,
    "ppp": null
+  }
+ ],
+ "post_passes": [
+  {
+   "season": "2025-26",
+   "situation": "All post-ups",
+   "finish": "Kept it",
+   "poss": 59,
+   "pts": 44
+  },
+  {
+   "season": "2025-26",
+   "situation": "All post-ups",
+   "finish": "Pass to spot-up",
+   "poss": 32,
+   "pts": 26
+  },
+  {
+   "season": "2025-26",
+   "situation": "All post-ups",
+   "finish": "Pass to cutter",
+   "poss": 9,
+   "pts": 10
+  },
+  {
+   "season": "2025-26",
+   "situation": "Defense commits",
+   "finish": "Kept it",
+   "poss": 9,
+   "pts": 0
+  },
+  {
+   "season": "2025-26",
+   "situation": "Defense commits",
+   "finish": "Pass to spot-up",
+   "poss": 32,
+   "pts": 26
+  },
+  {
+   "season": "2025-26",
+   "situation": "Defense commits",
+   "finish": "Pass to cutter",
+   "poss": 9,
+   "pts": 10
+  },
+  {
+   "season": "2025-26",
+   "situation": "Hard double",
+   "finish": "Kept it",
+   "poss": 11,
+   "pts": 0
+  },
+  {
+   "season": "2025-26",
+   "situation": "Hard double",
+   "finish": "Pass to spot-up",
+   "poss": 18,
+   "pts": 17
+  },
+  {
+   "season": "2025-26",
+   "situation": "Hard double",
+   "finish": "Pass to cutter",
+   "poss": 7,
+   "pts": 7
+  },
+  {
+   "season": "2026-27",
+   "situation": "All post-ups",
+   "finish": "Kept it",
+   "poss": 29,
+   "pts": 22
+  },
+  {
+   "season": "2026-27",
+   "situation": "All post-ups",
+   "finish": "Pass to spot-up",
+   "poss": 18,
+   "pts": 24
+  },
+  {
+   "season": "2026-27",
+   "situation": "All post-ups",
+   "finish": "Pass to cutter",
+   "poss": 7,
+   "pts": 9
+  },
+  {
+   "season": "2026-27",
+   "situation": "Defense commits",
+   "finish": "Kept it",
+   "poss": 6,
+   "pts": 0
+  },
+  {
+   "season": "2026-27",
+   "situation": "Defense commits",
+   "finish": "Pass to spot-up",
+   "poss": 18,
+   "pts": 24
+  },
+  {
+   "season": "2026-27",
+   "situation": "Defense commits",
+   "finish": "Pass to cutter",
+   "poss": 7,
+   "pts": 9
+  },
+  {
+   "season": "2026-27",
+   "situation": "Hard double",
+   "finish": "Kept it",
+   "poss": 5,
+   "pts": 0
+  },
+  {
+   "season": "2026-27",
+   "situation": "Hard double",
+   "finish": "Pass to spot-up",
+   "poss": 14,
+   "pts": 17
+  },
+  {
+   "season": "2026-27",
+   "situation": "Hard double",
+   "finish": "Pass to cutter",
+   "poss": 4,
+   "pts": 6
+  }
+ ],
+ "pass_ranks": [
+  {
+   "season": "2025-26",
+   "situation": "All post-ups",
+   "percentile": 27
+  },
+  {
+   "season": "2025-26",
+   "situation": "Defense commits",
+   "percentile": 31
+  },
+  {
+   "season": "2025-26",
+   "situation": "Hard double",
+   "percentile": 24
+  },
+  {
+   "season": "2026-27",
+   "situation": "All post-ups",
+   "percentile": 59
+  },
+  {
+   "season": "2026-27",
+   "situation": "Defense commits",
+   "percentile": 65
+  },
+  {
+   "season": "2026-27",
+   "situation": "Hard double",
+   "percentile": 71
   }
  ]
 }

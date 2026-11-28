@@ -15,7 +15,7 @@
 //      postups/hansberry/template.html.
 //
 // What it can't do: Synergy numbers (post-ups by spot, PPP, share of plays,
-// drive direction) have no public feed. Paste them into synergy.json for the
+// turnovers, passes out of the post, drive direction) have no public feed. Paste them into synergy.json for the
 // current season whenever you export them; the page labels how many games the
 // Synergy numbers cover so they're never mistaken for up to date.
 //
@@ -152,9 +152,13 @@ async function main() {
   const keepOld = (rows) => rows.filter((r) => r.season !== season);
   data.postups = [...keepOld(data.postups), ...(syn.postups || []).map((r) => ({ season, ...r }))];
   data.drives = [...keepOld(data.drives), ...(syn.drives || []).map((r) => ({ season, ...r }))];
+  // "Post-Ups Including Passes": his own post-ups plus the ones he passed out of.
+  const passes = syn.passes || { rows: [], percentile: {} };
+  data.post_passes = [...keepOld(data.post_passes || []), ...passes.rows.map((r) => ({ season, ...r }))];
+  data.pass_ranks = [...keepOld(data.pass_ranks || []), ...Object.entries(passes.percentile || {}).map(([situation, percentile]) => ({ season, situation, percentile }))];
   data.seasons = [
     ...keepOld(data.seasons),
-    { season, team: "Virginia Tech", games: syn.games || 0, minutes: games.reduce((a, g) => a + g.minutes, 0), postup_share: syn.postup_share ?? null, percentile: syn.percentile ?? null, through: syn.through || null },
+    { season, team: "Virginia Tech", games: syn.games || 0, minutes: games.reduce((a, g) => a + g.minutes, 0), postup_share: syn.postup_share ?? null, percentile: syn.percentile ?? null, postup_tos: syn.postup_tos ?? null, postup_ft_trips: syn.postup_ft_trips ?? null, through: syn.through || null },
   ];
   const pending = games.filter((g) => !g.detailed_pbp).map((g) => ({ date: g.date, opponent: g.opponent }));
   delete data.meta;
@@ -173,7 +177,7 @@ async function main() {
   // Files for the live dashboard on claude.ai: one JSON per dataset, plus the page.
   // The page is the same body as the standalone copy, minus the standalone-only head.
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  for (const id of ["shots", "games", "seasons", "postups", "drives"]) {
+  for (const id of ["shots", "games", "seasons", "postups", "drives", "post_passes", "pass_ranks"]) {
     fs.writeFileSync(path.join(OUT_DIR, id + ".json"), JSON.stringify(data[id]));
   }
   const start = tpl.indexOf("<style>\n.hx {");

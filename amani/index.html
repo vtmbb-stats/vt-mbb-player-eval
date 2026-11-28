@@ -159,6 +159,7 @@ body { margin: 0; padding: 24px 16px 48px; background: var(--color-bg); color: v
 .hx-sp .r { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
 .hx-sp .r .hx-bar { height: 1.1rem; min-width: 3px; flex: none; }
 .hx-sp .r span { min-width: 0; }
+@media (max-width: 34rem) { .hx-sp { grid-template-columns: 1fr; } .hx-sp .r { margin-bottom: var(--cds-gap-xs); } .hx-sp .r .hx-bar { max-width: 38% !important; } }
 .hx-more > summary { font-weight: var(--cds-font-weight-medium); }
 .hx-more-body { display: flex; flex-direction: column; gap: var(--cds-gap-lg); margin-top: var(--cds-gap-md); }
 .hx-mx { display: grid; grid-template-columns: minmax(7rem, auto) repeat(4, 1fr); gap: 2px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
@@ -188,7 +189,7 @@ body { margin: 0; padding: 24px 16px 48px; background: var(--color-bg); color: v
 
   <section class="hx-sec" id="shoot-pass">
     <h2 class="hx-h2">Shoot or pass out of the post?</h2>
-    <p class="hx-note">Longer bar = more points. “He keeps it” is anything he finishes himself: a shot, getting fouled or a turnover. “He passes out” counts what the teammate he found scored.</p>
+    <p class="hx-note">“He keeps it” is anything he finishes himself: a shot, getting fouled or a turnover. “He passes out” counts what the teammate he found scored. The bars compare points per 10 post-ups, so they’re fair even when he did one more often than the other. Longer bar = more points.</p>
     <div class="hx-card">
       <div class="hx-legend"><span><i class="hx-sw" data-draw="swatch" data-i="0"></i> He keeps it</span><span><i class="hx-sw" data-draw="swatch" data-i="1"></i> He passes out</span></div>
       <div data-draw="shoot-pass"></div>
@@ -204,7 +205,7 @@ body { margin: 0; padding: 24px 16px 48px; background: var(--color-bg); color: v
     <div class="hx-grid">
       <div class="hx-card" id="synergy-spots">
         <h3 class="hx-h3">Where he sets up</h3>
-        <p class="hx-note">Points per 10 post-ups from each spot, when he keeps it. Longer bar = more points.</p>
+        <p class="hx-note">Points he scored from each spot when he kept it. Bars compare points per 10 post-ups; longer bar = more points.</p>
         <div data-draw="spots" data-source="post_by_view"></div>
       </div>
         <div class="hx-card" id="finish-side">
@@ -553,8 +554,9 @@ const barRows = (el, groups, max, room = 60) => {
       const cell = document.createElement('div'); cell.className = 'r';
       const bar = document.createElement('div'); bar.className = 'hx-bar'; bar.style.width = (Math.max(r.value || 0, 0) / max * room) + '%'; bar.style.maxWidth = 'min(60%, 18rem)'; bar.style.background = r.color;
       const lab = document.createElement('span');
-      const b = document.createElement('b'); b.textContent = hx.fmt(r.value, 'p10');
-      lab.append(b, ' per 10 (' + r.n + (r.n === 1 ? ' time)' : ' times)'));
+      const b = document.createElement('b'); b.textContent = r.pts + (r.pts === 1 ? ' point' : ' points');
+      const small = document.createElement('span'); small.className = 'hx-cnt'; small.textContent = ' · ' + hx.fmt(r.value, 'p10') + ' per 10';
+      lab.append(b, ' on ' + r.n + (r.n === 1 ? ' post-up' : ' post-ups'), small);
       cell.append(bar, lab);
       grid.append(name, cell);
     });
@@ -570,11 +572,15 @@ dash.draw('shoot-pass', (el) => {
   if (d.status !== 'ok') return;
   const v = hx.view();
   const at = (s, f) => d.data.find((r) => r.view === v && r.situation === s && r.finish === f);
-  const groups = [['All post-ups', 'All post-ups'], ['Defense commits', 'When a second defender comes'], ['Hard double', 'When he is double-teamed']]
+  const groups = [['All post-ups', 'Every post-up'], ['Defense commits', 'When the defense sent help'], ['Hard double', 'When he was double-teamed']]
     .filter(([s]) => at(s, 'All'))
-    .map(([s, title]) => ({ title, rows: [['Kept it', 'He keeps it', 0], ['Passed out', 'He passes out', 1]].map(([f, label, i]) => ({ label, value: at(s, f).ppp || 0, n: at(s, f).poss, color: dash.colors[i] })) }));
+    .map(([s, title]) => ({ title: title + ' (' + at(s, 'All').poss + ' times)', rows: [['Kept it', 'He keeps it', 0], ['Passed out', 'He passes out', 1]].map(([f, label, i]) => ({ label, value: at(s, f).ppp || 0, n: at(s, f).poss, pts: at(s, f).pts, color: dash.colors[i] })) }));
   if (!groups.length) { const p = document.createElement('p'); p.className = 'hx-note'; p.textContent = 'No Synergy pass data has been added yet.'; el.appendChild(p); return; }
   barRows(el, groups, Math.max(1.4, ...groups.flatMap((g) => g.rows.map((r) => r.value))));
+  const allOut = at('All post-ups', 'Passed out'), helpOut = at('Defense commits', 'Passed out');
+  const notes = ['A double-team is one kind of help, so those post-ups are also counted under help.'];
+  if (allOut && helpOut && allOut.poss && allOut.poss === helpOut.poss) notes.unshift(`All ${allOut.poss} of his passes out came when the defense sent help, so the pass numbers repeat.`);
+  const n = document.createElement('p'); n.className = 'hx-note'; n.style.marginTop = 'var(--cds-gap-md)'; n.textContent = notes.join(' '); el.appendChild(n);
 });
 
 dash.draw('spots', (el) => {
@@ -582,7 +588,7 @@ dash.draw('spots', (el) => {
   const d = dash.data('post_by_view');
   if (d.status !== 'ok') return;
   const rows = d.data.filter((r) => r.view === hx.view() && r.spot !== 'All');
-  barRows(el, [{ rows: rows.map((r) => ({ label: r.spot, value: r.ppp, n: r.poss, color: dash.colors[0] })) }], Math.max(1.4, ...rows.map((r) => r.ppp)), 35);
+  barRows(el, [{ rows: rows.map((r) => ({ label: r.spot, value: r.ppp, n: r.poss, pts: r.pts, color: dash.colors[0] })) }], Math.max(1.4, ...rows.map((r) => r.ppp)), 35);
 });
 
 // Plain-English summary for the view shown. Each line only appears when there's data for it.
@@ -601,12 +607,12 @@ dash.draw('bottom-line', (el) => {
   if (kept && out) {
     const gap = out.ppp - kept.ppp;
     const head = gap >= 0.1 ? 'Passing out of the post has worked better than shooting.' : gap <= -0.1 ? 'Shooting out of the post has worked better than passing.' : 'Shooting and passing out of the post have worked about the same.';
-    items.push([head, ` When he keeps it, his post-ups score ${p10(kept.ppp)} points per 10. When he passes out, they score ${p10(out.ppp)} per 10.`]);
+    items.push([head, ` When he keeps it, he has scored ${kept.pts} points on ${kept.poss} post-ups. When he passes out, teammates have scored ${out.pts} points on ${out.poss} (${p10(kept.ppp)} vs ${p10(out.ppp)} points per 10).`]);
   }
 
   const hk = at('Defense commits', 'Kept it'), ho = at('Defense commits', 'Passed out');
   if (hk && ho && hk.poss >= 3) {
-    items.push([hk.ppp < ho.ppp ? 'When help comes, he needs to move it.' : 'He has handled help well.', ` When a second defender came, he scored ${hk.pts} ${hk.pts === 1 ? 'point' : 'points'} on the ${hk.poss} times he kept it. Passing out of help scored ${p10(ho.ppp)} per 10 (${ho.poss} times).`]);
+    items.push([hk.ppp < ho.ppp ? 'When help comes, he needs to move it.' : 'He has handled help well.', ` When the defense sent help, he scored ${hk.pts} ${hk.pts === 1 ? 'point' : 'points'} on the ${hk.poss} times he kept it. When he passed out of help, teammates scored ${ho.pts} points on ${ho.poss}.`]);
   }
 
   const all = post.find((r) => r.spot === 'All');

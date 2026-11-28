@@ -144,6 +144,47 @@
     </div>
   </section>
 
+  <section class="hx-sec" id="shot-explorer">
+    <h2 class="hx-h2">Shot chart</h2>
+    <p class="hx-note">Every 2-point attempt in the games shown, colored by shot type. Filled dots are makes and rings are misses. Pick shot types, a side of the floor or a result to narrow it down, or click any cell in the table to see one shot type on one side. Hover or tap a dot to see the play.</p>
+    <div class="hx-card">
+      <div class="hx-ctrls">
+        <div class="hx-ctrl hx-ctrl-wide">
+          <span class="hx-label">Shot type (pick one or more)</span>
+          <div class="hx-chips" data-draw="shot-kinds" data-source="shots"></div>
+        </div>
+        <div class="hx-ctrl">
+          <span class="hx-label">Side of the floor</span>
+          <div class="hx-seg" role="group" aria-label="Side of the floor">
+            <button type="button" data-side="All" aria-pressed="true">All</button>
+            <button type="button" data-side="Left" aria-pressed="false">Left</button>
+            <button type="button" data-side="Middle" aria-pressed="false">Middle</button>
+            <button type="button" data-side="Right" aria-pressed="false">Right</button>
+          </div>
+        </div>
+        <div class="hx-ctrl">
+          <span class="hx-label">Result</span>
+          <div class="hx-seg" role="group" aria-label="Result">
+            <button type="button" data-result="All" aria-pressed="true">All</button>
+            <button type="button" data-result="Made" aria-pressed="false">Made</button>
+            <button type="button" data-result="Missed" aria-pressed="false">Missed</button>
+          </div>
+        </div>
+        <button type="button" class="hx-reset">Clear filters</button>
+      </div>
+      <div class="hx-lab">
+        <div class="hx-court" data-draw="shot-court" data-source="shots"></div>
+        <div class="hx-labside">
+          <p class="hx-sum" data-draw="shot-sum" data-source="shots">—</p>
+          <h3 class="hx-h3">FG% by shot type and side</h3>
+          <p class="hx-note">Made/attempted, then FG%. Darker cells shot better. Click a cell to show those shots on the court.</p>
+          <div data-draw="shot-matrix" data-source="shots"></div>
+        </div>
+      </div>
+      <p class="hx-note">Side is which side of the rim the shot went up on; middle is within 2 ft of the center of the rim.</p>
+    </div>
+  </section>
+
   <section class="hx-sec" id="volume">
     <h2 class="hx-h2">How much he posts up</h2>
     <div class="hx-tiles">
@@ -154,7 +195,7 @@
   </section>
 
   <details class="hx-details hx-more" id="more">
-    <summary>More detail: full tables, shot chart, hooks and turnarounds, game by game</summary>
+    <summary>More detail: full tables, hooks and turnarounds, game by game</summary>
     <div class="hx-more-body">
         <div class="hx-card" id="by-season">
           <h3 class="hx-h3">Post-ups by season</h3>
@@ -182,46 +223,6 @@
         <p class="hx-note">Made/attempted, then FG%. Darker cells shot better. At rim is within 4 ft of the basket.</p>
         <div data-draw="zonegrid" data-source="zones_by_view"></div>
       </div>
-    <section class="hx-sec" id="shot-explorer">
-      <h2 class="hx-h3">Shot chart</h2>
-      <p class="hx-note">Every 2-point attempt in the games shown, colored by shot type. Filled dots are makes and rings are misses. Pick shot types, a side of the floor or a result to narrow it down, or click any cell in the table to see one shot type on one side. Hover or tap a dot to see the play.</p>
-      <div class="hx-card">
-        <div class="hx-ctrls">
-          <div class="hx-ctrl hx-ctrl-wide">
-            <span class="hx-label">Shot type (pick one or more)</span>
-            <div class="hx-chips" data-draw="shot-kinds" data-source="shots"></div>
-          </div>
-          <div class="hx-ctrl">
-            <span class="hx-label">Side of the floor</span>
-            <div class="hx-seg" role="group" aria-label="Side of the floor">
-              <button type="button" data-side="All" aria-pressed="true">All</button>
-              <button type="button" data-side="Left" aria-pressed="false">Left</button>
-              <button type="button" data-side="Middle" aria-pressed="false">Middle</button>
-              <button type="button" data-side="Right" aria-pressed="false">Right</button>
-            </div>
-          </div>
-          <div class="hx-ctrl">
-            <span class="hx-label">Result</span>
-            <div class="hx-seg" role="group" aria-label="Result">
-              <button type="button" data-result="All" aria-pressed="true">All</button>
-              <button type="button" data-result="Made" aria-pressed="false">Made</button>
-              <button type="button" data-result="Missed" aria-pressed="false">Missed</button>
-            </div>
-          </div>
-          <button type="button" class="hx-reset">Clear filters</button>
-        </div>
-        <div class="hx-lab">
-          <div class="hx-court" data-draw="shot-court" data-source="shots"></div>
-          <div class="hx-labside">
-            <p class="hx-sum" data-draw="shot-sum" data-source="shots">—</p>
-            <h3 class="hx-h3">FG% by shot type and side</h3>
-            <p class="hx-note">Made/attempted, then FG%. Darker cells shot better. Click a cell to show those shots on the court.</p>
-            <div data-draw="shot-matrix" data-source="shots"></div>
-          </div>
-        </div>
-        <p class="hx-note">Side is which side of the rim the shot went up on; middle is within 2 ft of the center of the rim.</p>
-      </div>
-    </section>
     <section class="hx-sec" id="moves">
       <h2 class="hx-h3">Hooks and turnarounds</h2>
       <p class="hx-note">Every hook and turnaround, with game and clock.</p>

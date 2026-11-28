@@ -5658,11 +5658,11 @@
   {
    "season": "2026-27",
    "team": "Virginia Tech",
-   "games": 5,
+   "games": 8,
    "minutes": 247,
-   "postup_share": 0.288,
-   "percentile": 61,
-   "through": "2026-11-16"
+   "postup_share": 0.252,
+   "percentile": 22,
+   "through": "2026-11-27"
   }
  ],
  "postups": [
@@ -5687,19 +5687,19 @@
   {
    "season": "2026-27",
    "spot": "Right block",
-   "poss": 7,
-   "pts": 11
+   "poss": 12,
+   "pts": 12
   },
   {
    "season": "2026-27",
    "spot": "Left block",
-   "poss": 7,
+   "poss": 9,
    "pts": 2
   },
   {
    "season": "2026-27",
    "spot": "Flash middle",
-   "poss": 7,
+   "poss": 8,
    "pts": 8
   }
  ],
@@ -5729,15 +5729,15 @@
    "season": "2026-27",
    "direction": "Drives Left",
    "share": 0.5,
-   "fg_pct": 1,
-   "ppp": 1
+   "fg_pct": 0.5,
+   "ppp": 0.778
   },
   {
    "season": "2026-27",
    "direction": "Drives Right",
    "share": 0.5,
-   "fg_pct": 1,
-   "ppp": 1
+   "fg_pct": 0.25,
+   "ppp": 0.778
   },
   {
    "season": "2026-27",

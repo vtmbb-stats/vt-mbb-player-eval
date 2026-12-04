@@ -5764,13 +5764,13 @@
   {
    "season": "2026-27",
    "team": "Virginia Tech",
-   "games": 8,
+   "games": 9,
    "minutes": 281,
-   "postup_share": 0.252,
-   "percentile": 22,
-   "postup_tos": 6,
-   "postup_ft_trips": 6,
-   "through": "2026-11-27"
+   "postup_share": 0.256,
+   "percentile": 32,
+   "postup_tos": 7,
+   "postup_ft_trips": 7,
+   "through": "2026-12-01"
   }
  ],
  "postups": [
@@ -5795,14 +5795,14 @@
   {
    "season": "2026-27",
    "spot": "Right block",
-   "poss": 12,
-   "pts": 12
+   "poss": 14,
+   "pts": 15
   },
   {
    "season": "2026-27",
    "spot": "Left block",
-   "poss": 9,
-   "pts": 2
+   "poss": 11,
+   "pts": 4
   },
   {
    "season": "2026-27",
@@ -5836,14 +5836,14 @@
   {
    "season": "2026-27",
    "direction": "Drives Left",
-   "share": 0.5,
+   "share": 0.526,
    "fg_pct": 0.5,
-   "ppp": 0.778
+   "ppp": 0.8
   },
   {
    "season": "2026-27",
    "direction": "Drives Right",
-   "share": 0.5,
+   "share": 0.474,
    "fg_pct": 0.25,
    "ppp": 0.778
   },
@@ -5923,15 +5923,15 @@
    "season": "2026-27",
    "situation": "All post-ups",
    "finish": "Kept it",
-   "poss": 29,
-   "pts": 22
+   "poss": 33,
+   "pts": 27
   },
   {
    "season": "2026-27",
    "situation": "All post-ups",
    "finish": "Pass to spot-up",
-   "poss": 18,
-   "pts": 24
+   "poss": 24,
+   "pts": 30
   },
   {
    "season": "2026-27",
@@ -5944,15 +5944,15 @@
    "season": "2026-27",
    "situation": "Defense commits",
    "finish": "Kept it",
-   "poss": 6,
+   "poss": 7,
    "pts": 0
   },
   {
    "season": "2026-27",
    "situation": "Defense commits",
    "finish": "Pass to spot-up",
-   "poss": 18,
-   "pts": 24
+   "poss": 24,
+   "pts": 30
   },
   {
    "season": "2026-27",
@@ -5972,8 +5972,8 @@
    "season": "2026-27",
    "situation": "Hard double",
    "finish": "Pass to spot-up",
-   "poss": 14,
-   "pts": 17
+   "poss": 16,
+   "pts": 20
   },
   {
    "season": "2026-27",
@@ -6002,17 +6002,17 @@
   {
    "season": "2026-27",
    "situation": "All post-ups",
-   "percentile": 59
+   "percentile": 62
   },
   {
    "season": "2026-27",
    "situation": "Defense commits",
-   "percentile": 65
+   "percentile": 63
   },
   {
    "season": "2026-27",
    "situation": "Hard double",
-   "percentile": 71
+   "percentile": 66
   }
  ]
 }
